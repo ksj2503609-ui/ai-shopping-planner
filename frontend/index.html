@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162b24">
+  <title>옷차림 · AI 코디 플래너</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/">옷차림 <span>AI 코디 플래너</span></a>
+    <nav aria-label="메인 메뉴">
+      <a href="#chat" id="chat-link">코디 대화</a>
+      <a href="#plans" id="plans-link">저장한 계획</a>
+    </nav>
+  </header>
+  <main>
+    <section id="chat" class="page" aria-labelledby="chat-title">
+      <div class="intro">
+        <div>
+          <h1 id="chat-title">어디에, 무엇을 입고 갈까요?</h1>
+          <p>일정과 예산을 알려주면 날씨를 확인하고 판매처 가격을 비교해요.</p>
+        </div>
+        <button id="new-chat" type="button" class="secondary">새 대화</button>
+      </div>
+      <div class="chat-layout">
+        <section class="card conversation" aria-label="코디 대화">
+          <div id="messages" role="log" aria-live="polite">
+            <div class="empty" id="chat-empty">
+              <h2>어떤 일정이 있나요?</h2>
+              <ul class="examples">
+                <li><button type="button" class="example">토요일 오후 3시에 성수동 카페에 가요. 10만 원 이하로 깔끔한 코디 추천해줘.</button></li>
+                <li><button type="button" class="example">다음 주 월요일 면접에 입을 단정한 코디를 15만 원 이하로 추천해줘.</button></li>
+              </ul>
+            </div>
+          </div>
+          <form id="chat-form" class="composer">
+            <label for="message">코디 요청</label>
+            <textarea id="message" rows="2" maxlength="4000" placeholder="방문 날짜, 장소, 스타일, 예산을 입력하세요" required></textarea>
+            <button type="submit" id="send">보내기</button>
+            <p class="status" id="chat-status" role="status"></p>
+          </form>
+        </section>
+        <aside class="chat-sidebar">
+        <section class="card conditions" aria-labelledby="conditions-title">
+          <h2 id="conditions-title">현재 코디 조건</h2>
+          <p id="conditions-empty">대화를 시작하면 적용한 조건을 여기에서 확인할 수 있어요.</p>
+          <dl id="conditions-list" hidden></dl>
+          <form id="save-form" hidden>
+            <label for="save-end">종료 시각 <span>(선택)</span></label>
+            <input id="save-end" name="end_time" type="time">
+            <button type="submit">계획 저장</button>
+          </form>
+          <p id="save-status" class="status" role="status"></p>
+          <ul id="save-overlaps" class="overlaps" hidden></ul>
+        </section>
+        <section class="card execution" aria-labelledby="execution-title">
+          <h2 id="execution-title">실행 과정</h2>
+          <p id="execution-status" role="status">코디 요청을 보내면 실행 과정이 표시됩니다.</p>
+          <ol id="execution-list" aria-label="실행 단계와 도구 호출"></ol>
+        </section>
+        </aside>
+      </div>
+    </section>
+    <section id="plans" class="page" aria-labelledby="plans-title" hidden>
+      <div class="intro">
+        <div><h1 id="plans-title">저장한 계획</h1><p>코디를 확인하거나 방문 일정을 변경하세요.</p></div>
+      </div>
+      <p id="plans-status" class="status" role="status"></p>
+      <div class="plan-layout">
+        <section class="card plan-list" aria-labelledby="list-title">
+          <h2 id="list-title">계획 목록</h2>
+          <p id="plans-empty" hidden>저장한 계획이 없습니다.</p>
+          <ul id="plan-list"></ul>
+        </section>
+        <section class="card plan-detail" aria-labelledby="detail-title">
+          <h2 id="detail-title">계획 상세</h2>
+          <p id="detail-empty">목록에서 계획을 선택하세요.</p>
+          <div id="plan-content" hidden>
+            <ul id="plan-products"></ul>
+            <p id="plan-created"></p>
+            <form id="edit-form">
+              <div class="fields">
+                <label>방문 날짜<input name="date" type="date" required></label>
+                <label>장소<input name="place" type="text" maxlength="200"></label>
+                <label>시작 시각<input name="start_time" type="time"></label>
+                <label>종료 시각<input name="end_time" type="time"></label>
+              </div>
+              <div class="actions">
+                <button type="submit">변경 저장</button>
+                <button id="delete-plan" type="button" class="danger">계획 삭제</button>
+              </div>
+            </form>
+            <ul id="edit-overlaps" class="overlaps" hidden></ul>
+            <details id="original"><summary>저장 당시 추천</summary><div id="plan-answer" class="answer"></div></details>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

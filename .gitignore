@@ -1,0 +1,32 @@
+# Python 가상환경
+venv/
+.venv/
+
+# API 키
+.env
+
+# Python 캐시
+__pycache__/
+*.pyc
+
+# IDE 설정
+.idea/
+.vscode/
+
+# 테스트 결과
+shopping_test_results/
+weather_test_results/
+kakao_test_results/
+execution_logs.sqlite3*
+outfit_plans.sqlite3*
+
+# 오피스 임시 파일
+~$*.xlsx
+~$*.docx
+~$*.pptx
+
+# 중복된 체크리스트 사본
+셀프체크리스트.xlsx
+셀프체크리스트_갱신본.xlsx
+셀프체크리스트_updated.xlsx
+셀프체크리스트_최종제출_v2.xlsx
